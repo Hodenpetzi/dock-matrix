@@ -18,6 +18,7 @@ RETR27 = "Retrieved 27 Nov 2026, Europe/Athens"
 RETR30 = "Retrieved 30 Nov 2026, Europe/Athens"
 RETR01 = "Retrieved 1 Dec 2026, Europe/Athens"
 RETR18 = "Retrieved 18 Dec 2026, Europe/Athens"
+RETR22 = "Retrieved 22 Dec 2026, Europe/Athens"
 SITE = "Handheld Dock Matrix"
 CANONICAL_BASE = "https://hodenpetzi.github.io/dock-matrix"
 FILTER_JS = r"""
@@ -97,6 +98,7 @@ def nav(depth: int, current: str) -> str:
         ("devices/onexplayer-x1-pro.html", "X1 Pro", "x1pro"),
         ("devices/onexfly-apex.html", "OneXFly APEX", "apex"),
         ("devices/msi-claw-8-ex-ai-plus.html", "Claw 8 EX AI+", "claw8ex"),
+        ("devices/onexplayer-g1.html", "OneXPlayer G1", "g1"),
         ("how-we-source.html", "How we source", "source"),
     ]
     links = []
@@ -126,6 +128,7 @@ PATHS = {
     "x1pro": "devices/onexplayer-x1-pro.html",
     "apex": "devices/onexfly-apex.html",
     "claw8ex": "devices/msi-claw-8-ex-ai-plus.html",
+    "g1": "devices/onexplayer-g1.html",
     "source": "how-we-source.html",
     "aff": "affiliate-disclosure.html",
     "legal": "legal.html",
@@ -1987,6 +1990,116 @@ BEST_CLAW8EX = [
     },
 ]
 
+
+# ----- ONEXPLAYER G1 rows (added 22 Dec 2026 from OneXPlayer store G1 page, Drivers & FAQs, OneXPlayer Japan G1 page, OneXPlayer OCuLink guide, ONEXGPU pages, maker dock pages) -----
+S_G1_STORE = {
+    "label": "ONEXPLAYER official store: ONEXPLAYER G1 product page (AMD Ryzen AI 9 HX 370 / Intel Core Ultra 7 255H, 51.97 Wh battery, 100 W GaN charger claim)",
+    "url": "https://onexplayerstore.com/products/onexplayer-g1-amd-ryzen-ai-9-hx-370-ultimate-gaming-handheld-console-versatile-laptop",
+    "when": RETR22,
+}
+S_G1_FAQ = {
+    "label": "ONEXPLAYER official store: Drivers and FAQs — ONEXPLAYER G1 section (2× USB 4.0, native OCuLink, USB-A 3.2, 65 W GaN charger, 51.97 Wh battery, eGPU/dock FAQ)",
+    "url": "https://onexplayerstore.com/pages/drivers-and-faqs",
+    "when": RETR22,
+}
+S_G1_JP = {
+    "label": "ONEXPLAYER Japan official site: OneXPlayer G1 page (Japanese; USB4, OCuLink, 65 W GaN adapter, PD fast charging, bypass charging, ~880 g body / ~140 g keyboard)",
+    "url": "https://www.onexplayer.online/onexplayer-g1",
+    "when": RETR22,
+}
+S_G1_OCU = {
+    "label": "ONEXPLAYER official store blog: The OCuLink Advantage (pairs ONEXPLAYER G1 with ONEXGPU 2 over native 63 Gbps PCIe 4.0 x4 OCuLink, no hot-plug; USB4 40 Gbps option)",
+    "url": "https://onexplayerstore.com/blogs/weekly-blog/oculink-advantage-onexgpu-vs-usb",
+    "when": RETR22,
+}
+S_OXGPU2_22 = dict(S_OXGPU2, when=RETR22)
+S_OXGPU1_22 = dict(S_OXGPU1, when=RETR22)
+S_HB0609_22 = dict(S_HB0609, when=RETR22)
+S_HB0612_22 = dict(S_HB0612, when=RETR22)
+S_HB0705_22 = dict(S_HB0705, when=RETR22)
+S_UG_22 = dict(S_UG, when=RETR22)
+
+OXGPU2_G1 = {
+    "dock": "ONEXGPU 2 (external GPU with display outputs)",
+    "maker": "ONEXPLAYER",
+    "compat": "Named by OneXPlayer for the G1. OneXPlayer’s OCuLink guide lists the ONEXPLAYER G1 as one of three native-OCuLink models paired with the ONEXGPU 2 (63 Gbps direct PCIe 4.0 x4 link, OCuLink cable included), and notes USB4 (40 Gbps tunneled) remains available for hot-pluggable sessions.",
+    "res": "On the eGPU: HDMI 2.1 and two DisplayPort 2.0, up to three screens (ONEXGPU 2 product page). No G1-specific resolution or refresh figure is stated. Screens on these outputs are driven by the eGPU, not the G1’s own USB4 video output.",
+    "vrr": "Not stated for this pairing.",
+    "pd": "The ONEXGPU 2 product page lists 65 W reverse charging from a 330 W GaN power supply, while OneXPlayer’s Drivers & FAQs ONEXGPU 2 section references 100 W USB4 reverse power delivery. Charging does not run over OCuLink; whether and at what rate USB4 reverse charging runs on the G1 is not stated — Unknown.",
+    "issues": "OCuLink does not support hot-plugging: OneXPlayer instructs connecting and disconnecting with the G1 powered off. An M.2 2280 PCIe 3.0 slot is listed on the eGPU.",
+    "sources": [S_G1_OCU, S_OXGPU2_22, S_G1_FAQ],
+    "status": "confirmed",
+}
+
+OXGPU1_G1 = {
+    "dock": "ONEXGPU (external GPU with display outputs)",
+    "maker": "ONEXPLAYER",
+    "compat": "Not named specifically for the G1 on the pages read. Its host links — OCuLink (PCIe 4.0 x4) and USB 4.0 — match ports the G1 has, and OneXPlayer’s G1 FAQ says the G1 supports external GPUs, but the G1 pages read name only the ONEXGPU 2. Unknown here.",
+    "res": "Outputs on the eGPU: 2× HDMI and 2× DisplayPort, up to four screens (ONEXGPU Specs list). No G1 figure.",
+    "vrr": "Not stated on the product page.",
+    "pd": "1× USB 4.0 port with 100 W reverse power delivery; 330 W power supply (ONEXGPU Specs list). Charging over OCuLink is not described.",
+    "issues": "2× USB 3.2, M.2 (PCIe 3.0) slot and Gigabit Ethernet listed on the eGPU. Store stock has shown sold out.",
+    "sources": [S_OXGPU1_22, S_G1_FAQ],
+    "status": "unknown",
+}
+
+HB0609_G1 = {
+    "dock": "JSAUX 6-in-1 HB0609",
+    "maker": "JSAUX",
+    "compat": "Brand only. The description and Compatible Devices list end with “ONEXPLAYER”, without a model. A brand name is not treated as a model listing on this site, so this row stays Unknown.",
+    "res": "HDMI 2.1: 4K at 120 Hz or 1080p at 240 Hz (maker, any device).",
+    "vrr": "VRR, ALLM, QFT and HDR are claimed for the white version only — not a G1 statement.",
+    "pd": "USB-C PD input up to 100 W (maker). JSAUX’s full-speed charging note does not name OneXPlayer.",
+    "issues": "JSAUX’s FAQ limits the stand base to handhelds under 27 mm thick including a case. OneXPlayer does not publish G1 chassis thickness on the pages read (and the G1 is a clamshell mini-laptop/handheld with detachable magnetic keyboard), so physical fit is Unknown and untested.",
+    "sources": [S_HB0609_22, S_G1_JP],
+    "status": "unknown",
+}
+
+HB0612_G1 = {
+    "dock": "JSAUX 6-in-1 HB0612",
+    "maker": "JSAUX",
+    "compat": "Brand only, and only in the description (“… MSI Claw, OneXPlayer, and more”). The SPECS compatibility list has no OneXPlayer device.",
+    "res": "HDMI 2.1: 4K at 120 Hz (maker, any device).",
+    "vrr": "Not claimed in this model’s description or specs.",
+    "pd": "Up to 100 W pass-through (maker).",
+    "issues": "Same 27 mm stand-base limit in JSAUX’s FAQ; G1 thickness is not published on the pages read and the clamshell form factor was not tested for fit.",
+    "sources": [S_HB0612_22],
+    "status": "unknown",
+}
+
+HB0705_G1 = {
+    "dock": "JSAUX 7-in-1 RGB HB0705",
+    "maker": "JSAUX",
+    "compat": "Not named. Compatible Devices lists ROG Xbox Ally, ROG Ally / Ally X, Steam Deck OLED/LCD and Legion Go / Go S / Go 2 only.",
+    "res": "HDMI 2.1: 4K at 120 Hz (maker, any device).",
+    "vrr": "Not a G1 statement; JSAUX names no OneXPlayer device on this page.",
+    "pd": "USB-C PD input 100 W (maker).",
+    "issues": "No OneXPlayer statement from JSAUX on this page.",
+    "sources": [S_HB0705_22],
+    "status": "unknown",
+}
+
+UG_G1 = {
+    "dock": "UGREEN Steam Deck Dock 6-in-1 (SKU 75126)",
+    "maker": "UGREEN",
+    "compat": "Not named. Compatible Devices lists Steam Deck, ROG Ally / Ally X, ROG Xbox Ally / Ally X, Legion Go / Go S and MSI Claw. Generic “laptops, PCs, Macs, and phones” wording is not a G1 listing.",
+    "res": "HDMI 2.1 up to 4K at 120 Hz (maker, any device).",
+    "vrr": "Claimed on the product page for the dock — not a G1 statement.",
+    "pd": "100 W PD in the product title. UGREEN’s per-family charger guidance does not include OneXPlayer.",
+    "issues": "No OneXPlayer statement from UGREEN.",
+    "sources": [S_UG_22],
+    "status": "unknown",
+}
+
+BEST_G1 = [
+    {
+        "name": "ONEXGPU 2 (external GPU, over native OCuLink or USB4)",
+        "status": "confirmed",
+        "ports": ("hdmi", "dp", "usbc", "pd"),
+        "summary": "The only dock-like accessory OneXPlayer explicitly pairs with the G1: OneXPlayer’s OCuLink guide names the G1 alongside the X1 Pro and M1 for the ONEXGPU 2 over native 63 Gbps PCIe 4.0 x4 OCuLink (connect/disconnect powered off; OCuLink cable included), with 40 Gbps USB4 available for hot-pluggable sessions. HDMI 2.1 and two DisplayPort 2.0 outputs on the eGPU; no G1 resolution or VRR figure published. No plain third-party dock checked here names the G1 by model.",
+    },
+]
+
 home_sources = unique_sources(
     S_ASUS_X, S_ASUS_A, S_PRESS, S_DG310, S_DG310F, S_DG310S, S_HB0612, S_HB0603,
     S_HB0705, S_HB0609, S_UG, S_DECK_O, S_DECK_L, S_DOCK, S_FAQ, S_PSREF, S_ANKER, S_BASE, S_X1, S_X2, S_X0, S_REDDIT,
@@ -2005,11 +2118,12 @@ home_sources = unique_sources(
     S_X1P_JP, S_X1P_STORE, S_X1P_REF, S_OXGPU1,
     S_APEX_STORE, S_APEX_JP, S_APEX_BDOCK, S_APEX_FROST,
     S_CLAW8EX_SPEC_US, S_CLAW8EX_SPEC_DE, S_CLAW8EX_OV, S_CLAW8EX_BLOG,
+    S_G1_STORE, S_G1_FAQ, S_G1_JP, S_G1_OCU,
 )
 
 home = layout(
     "Handheld Dock Matrix — which dock works with your handheld",
-    "Which dock actually works with your handheld — 4K120, VRR, power delivery — sourced, dated. Sourced dock matrix for ROG Xbox Ally X, ROG Xbox Ally, Legion Go 2, Steam Deck, MSI Claw 8 AI+, MSI Claw 7 AI+, MSI Claw A8, MSI Claw A1M, Legion Go S, ROG Ally X (2024), the original ROG Ally (2023), the original Legion Go, the ZOTAC GAMING ZONE, the OneXFly F1 Pro, the OneXPlayer X1 Pro, the OneXFly APEX and the MSI Claw 8 EX AI+ (CG3EM).",
+    "Which dock actually works with your handheld — 4K120, VRR, power delivery — sourced, dated. Sourced dock matrix for ROG Xbox Ally X, ROG Xbox Ally, Legion Go 2, Steam Deck, MSI Claw 8 AI+, MSI Claw 7 AI+, MSI Claw A8, MSI Claw A1M, Legion Go S, ROG Ally X (2024), the original ROG Ally (2023), the original Legion Go, the ZOTAC GAMING ZONE, the OneXFly F1 Pro, the OneXPlayer X1 Pro, the OneXFly APEX, the MSI Claw 8 EX AI+ (CG3EM) and the ONEXPLAYER G1.",
     0,
     "home",
     f"""
@@ -2107,6 +2221,11 @@ home = layout(
           <h3>MSI Claw 8 EX AI+ (CG3EM)</h3>
           <p>Intel Arc G3 Extreme (B390 GPU). Two Thunderbolt 4 ports with DisplayPort and PD 3.0, 45–65 W running PD charging, 80 Wh battery. MSI features its Nest dock on the overview page; third-party lists checked do not name CG3EM yet. Added 18 Dec 2026.</p>
         </a>
+        <a class="card device" href="devices/onexplayer-g1.html">
+          <div class="silhouette">{icons.handheld_ally()}</div>
+          <h3>ONEXPLAYER G1</h3>
+          <p>8.8-inch clamshell handheld / mini-laptop, Ryzen AI 9 HX 370 or Core Ultra 7 255H. Two full-function USB4 ports, native OCuLink, USB-A 3.2, bypass charging. OneXPlayer pairs it with ONEXGPU 2 over OCuLink; third-party docks name only the brand or omit it. Added 22 Dec 2026.</p>
+        </a>
       </div>
     </div>
     <div class="wrap section">
@@ -2118,7 +2237,7 @@ home = layout(
         </div>
         <div class="card">
           <h3>What stays out</h3>
-          <p>No unpublished measurements, no “in our lab,” no live affiliate IDs, no tracking, no webfonts, no manufacturer product photos (no press-kit licence was obtained). Docks without a source for the device are omitted or marked Unknown. Ayn Thor and OneXPlayer models other than the OneXFly F1 Pro, X1 Pro and OneXFly APEX are not in this build. MSI Claw 8 AI+ was added on 20 Nov 2026, MSI Claw 7 AI+ on 25 Nov 2026, MSI Claw A8 on 26 Nov 2026, MSI Claw A1M on 27 Nov 2026 and Legion Go S on 30 Nov 2026 (8APU1 section 1 Dec 2026), ROG Ally X (2024) on 2 Dec 2026, the original ROG Ally (2023) on 3 Dec 2026, the original Legion Go (8APU1) on 4 Dec 2026, the ZOTAC GAMING ZONE on 7 Dec 2026, the ONEXPLAYER OneXFly F1 Pro on 8 Dec 2026, the ONEXPLAYER X1 Pro on 11 Dec 2026 and the ONEXPLAYER OneXFly APEX on 15 Dec 2026, Europe/Athens.</p>
+          <p>No unpublished measurements, no “in our lab,” no live affiliate IDs, no tracking, no webfonts, no manufacturer product photos (no press-kit licence was obtained). Docks without a source for the device are omitted or marked Unknown. Ayn Thor and OneXPlayer models other than the OneXFly F1 Pro, X1 Pro, OneXFly APEX and G1 are not in this build. MSI Claw 8 AI+ was added on 20 Nov 2026, MSI Claw 7 AI+ on 25 Nov 2026, MSI Claw A8 on 26 Nov 2026, MSI Claw A1M on 27 Nov 2026 and Legion Go S on 30 Nov 2026 (8APU1 section 1 Dec 2026), ROG Ally X (2024) on 2 Dec 2026, the original ROG Ally (2023) on 3 Dec 2026, the original Legion Go (8APU1) on 4 Dec 2026, the ZOTAC GAMING ZONE on 7 Dec 2026, the ONEXPLAYER OneXFly F1 Pro on 8 Dec 2026, the ONEXPLAYER X1 Pro on 11 Dec 2026, the ONEXPLAYER OneXFly APEX on 15 Dec 2026, the MSI Claw 8 EX AI+ (CG3EM) on 18 Dec 2026 and the ONEXPLAYER G1 on 22 Dec 2026, Europe/Athens.</p>
         </div>
       </div>
       <p style="margin-top:1rem"><a href="how-we-source.html">Full sourcing rules and badge definitions</a>.</p>
@@ -3274,6 +3393,61 @@ write(
 )
 
 source_page_sources = unique_sources(home_sources)
+
+# ----- ONEXPLAYER G1 -----
+g1_rows = [OXGPU2_G1, OXGPU1_G1, HB0609_G1, HB0612_G1, HB0705_G1, UG_G1]
+g1_sources = unique_sources(S_G1_STORE, S_G1_FAQ, S_G1_JP, S_G1_OCU, *g1_rows)
+g1_body = f"""
+<div class="wrap hero">
+  <p class="kicker">ONEXPLAYER G1 · 8.8-inch clamshell handheld / mini-laptop</p>
+  <h1>ONEXPLAYER G1 dock matrix</h1>
+  <p class="lede">Two full-function USB 4.0 ports, one native OCuLink interface (63 Gbps PCIe 4.0 x4) and one USB-A 3.2 port, plus bypass charging. OneXPlayer pairs the G1 with its ONEXGPU 2 eGPU over OCuLink (or USB4); third-party dock lists checked here name only the brand or do not list OneXPlayer.</p>
+  {trust_bar(len(g1_sources), "22 Dec 2026")}
+</div>
+<div class="wrap wide">
+  {best_box("ONEXPLAYER G1", BEST_G1)}
+</div>
+<div class="wrap section">
+  <h2>Official ports</h2>
+  {icons.ports("usbc", "dp", "pd")}
+  <div class="table-wrap">
+    <table class="spec-table" style="min-width:0">
+      <tbody>
+        <tr><th>Processor options</th><td>AMD Ryzen AI 9 HX 370 (store listing also references 8840U in the page title) or Intel Core Ultra 7 255H (official store product page).</td></tr>
+        <tr><th>USB4 ports</th><td>2× full-function USB 4.0 Type-C ports (Drivers &amp; FAQs; Japan G1 page). OneXPlayer’s OCuLink guide states 40 Gbps tunneled USB4 bandwidth and hot-plug support.</td></tr>
+        <tr><th>Native OCuLink</th><td>1× native OCuLink interface (Drivers &amp; FAQs; Japan G1 page). OneXPlayer’s OCuLink guide states 63 Gbps direct PCIe 4.0 x4 bandwidth and no hot-plug (connect and disconnect powered off).</td></tr>
+        <tr><th>Other ports</th><td>1× USB-A 3.2 port, 1× 4.0 TF (microSD) card slot, 1× 3.5 mm audio jack (Drivers &amp; FAQs; Japan G1 page).</td></tr>
+        <tr><th>Video over USB-C</th><td>External display output is stated on the store page (“connect to an external display for a desktop setup”), and the G1 FAQ confirms external GPUs and docking stations are supported. <strong>No DisplayPort Alt Mode version, maximum external resolution or refresh rate is published</strong> on the official pages read — Unknown.</td></tr>
+        <tr><th>Power &amp; charging</th><td><strong>Conflict between official OneXPlayer pages:</strong> Drivers &amp; FAQs (“comes with a 65W GaN fast charger”, 50% in 25 min) and OneXPlayer Japan (“65W GaN fast-charging adapter support”) state 65 W, while the official store product page text states “100W Gallium Nitride fast charger.” Both are kept visible here. Maximum USB-C PD input wattage is not explicitly published — Unknown. 51.97 Wh (13,500 mAh) battery. OneXPlayer Japan states PD fast charging, bypass charging (power directly to the mainboard without charging the battery) and a user-settable battery charge limit in OneXConsole.</td></tr>
+        <tr><th>Display &amp; form factor</th><td>8.8-inch LTPS, 2560×1600, 144 Hz / 60 Hz, native portrait orientation (Drivers &amp; FAQs). Body weight approx. 880 g plus approx. 140 g detachable magnetic keyboard (Japan G1 page; pogo-pin attached, BLE Bluetooth detached). Chassis thickness is not published on the pages read — Unknown.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:1rem">
+    <strong>Two official charger figures, and no DisplayPort version published</strong>
+    OneXPlayer’s own Drivers &amp; FAQs and Japanese G1 page state a 65 W GaN charger, while the English store product page text says 100 W GaN. Neither page states the G1’s maximum USB-C PD input wattage or its USB4 DisplayPort version. If you buy a third-party USB-C dock, verify both the dock’s PD pass-through and external monitor modes directly — no plain dock checked here names the G1 by model.
+  </div>
+  <p class="faint" style="margin-top:.75rem">Sources: {sources_html([S_G1_STORE, S_G1_FAQ, S_G1_JP, S_G1_OCU])}</p>
+</div>
+<div class="wrap wide section">
+  <h2>Dock &amp; eGPU compatibility matrix</h2>
+  {matrix_table(g1_rows)}
+  <p class="footnote">All pages in this table were read on 22 Dec 2026, Europe/Athens. ONEXPLAYER’s official store and Japan site list no plain first-party USB-C dock for the G1 (the older onexplayerstore.com/products/docking URL returned HTTP 404 on 22 Dec 2026 and is not cited). Third-party dock rows marked Unknown either list only the brand “ONEXPLAYER” without a model or omit OneXPlayer; absence from a list is not an incompatibility statement.</p>
+  <p class="faint">No live affiliate buy links on this site. <a href="../affiliate-disclosure.html">Affiliate disclosure</a>.</p>
+</div>
+"""
+write(
+    "devices/onexplayer-g1.html",
+    layout(
+        "ONEXPLAYER G1 dock compatibility: USB4, native OCuLink, ONEXGPU 2 — sourced matrix",
+        "Sourced dock and eGPU matrix for the ONEXPLAYER G1: two full-function USB 4.0 ports, native 63 Gbps OCuLink, bypass charging, OneXPlayer’s ONEXGPU 2 pairing, the 65 W vs 100 W charger discrepancy, and JSAUX/UGREEN compatibility lists.",
+        1,
+        "g1",
+        g1_body,
+        script_tag(),
+    ),
+)
+
 source_page = layout(
     "How we source this dock matrix",
     "Methodology for the Handheld Dock Matrix: official specifications first, dated maker lists, dated user or support reports, conflict handling, and what this site does not claim.",
@@ -3328,6 +3502,7 @@ source_page = layout(
         <li>The OneXPlayer X1 Pro page (11 Dec 2026, Europe/Athens) uses the same two OneXPlayer sources: the Japanese X1 Pro HX 470 page for the port list and the official store’s HX 470 and refurbished HX 370 listings. OneXPlayer publishes “4K video output” for the USB4 ports but no DisplayPort version, and no device thickness; both stay Unknown.</li>
         <li>The OneXFly APEX page (15 Dec 2026, Europe/Athens) uses OneXPlayer’s official store, whose port diagram and Technical Specification table are images transcribed by hand, and OneXPlayer’s Japanese APEX page. The global onexplayer.com address for the APEX returned only the home page to automated reads that day. OneXPlayer publishes no DisplayPort Alt Mode statement, no DisplayPort version and no USB-C charging wattage for the APEX on those pages; all stay Unknown. The two weight figures on the store page (729 g in the table, 699 g in a picture) are both shown.</li>
         <li>The MSI Claw 8 EX AI+ (CG3EM) page (18 Dec 2026, Europe/Athens) uses MSI’s US and German specification pages (the global specification URL returned only a shell to automated reads that day), MSI’s global overview page, and MSI’s 1 Sep 2026 docking blog post. MSI features the Nest Docking Station directly on the Claw 8 EX AI+ overview page and states “All MSI Claw gaming handhelds” on the Nest specification page, while the Nest product page’s Compatible Models tile list had not yet added CG3EM; both facts are shown. Third-party dock listings naming “MSI Claw” or “MSI Claw 8 AI+” (the earlier A2VM model) stay Unknown for CG3EM.</li>
+        <li>The ONEXPLAYER G1 page (22 Dec 2026, Europe/Athens) uses OneXPlayer’s official store G1 product page, Drivers &amp; FAQs, OCuLink guide and OneXPlayer Japan’s G1 page (onexplayer.com/product/G1 timed out to automated reads that day). OneXPlayer’s own pages disagree on the included GaN charger (65 W in Drivers &amp; FAQs and Japan site vs 100 W on the English store page); both figures are shown and maximum USB-C PD input wattage, DisplayPort version and chassis thickness stay Unknown.</li>
         <li>JSAUX Support posts on X were archived in a prior research pass on 19 Nov 2026; they were not re-fetched as live pages in the build step.</li>
       </ul>
       <h2>Corrections</h2>
