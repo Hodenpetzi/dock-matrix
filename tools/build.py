@@ -19,6 +19,7 @@ RETR30 = "Retrieved 30 Nov 2026, Europe/Athens"
 RETR01 = "Retrieved 1 Dec 2026, Europe/Athens"
 RETR18 = "Retrieved 18 Dec 2026, Europe/Athens"
 RETR22 = "Retrieved 22 Dec 2026, Europe/Athens"
+RETR25 = "Retrieved 25 Dec 2026, Europe/Athens"
 SITE = "Handheld Dock Matrix"
 CANONICAL_BASE = "https://hodenpetzi.github.io/dock-matrix"
 FILTER_JS = r"""
@@ -99,6 +100,7 @@ def nav(depth: int, current: str) -> str:
         ("devices/onexfly-apex.html", "OneXFly APEX", "apex"),
         ("devices/msi-claw-8-ex-ai-plus.html", "Claw 8 EX AI+", "claw8ex"),
         ("devices/onexplayer-g1.html", "OneXPlayer G1", "g1"),
+        ("devices/onexplayer-x2-mini-pro.html", "X2 Mini Pro", "x2mp"),
         ("how-we-source.html", "How we source", "source"),
     ]
     links = []
@@ -129,6 +131,7 @@ PATHS = {
     "apex": "devices/onexfly-apex.html",
     "claw8ex": "devices/msi-claw-8-ex-ai-plus.html",
     "g1": "devices/onexplayer-g1.html",
+    "x2mp": "devices/onexplayer-x2-mini-pro.html",
     "source": "how-we-source.html",
     "aff": "affiliate-disclosure.html",
     "legal": "legal.html",
@@ -2100,6 +2103,154 @@ BEST_G1 = [
     },
 ]
 
+
+# ----- ONEXPLAYER X2 Mini Pro rows (added 25 Dec 2026 from OneXPlayer store X2 Mini Pro page, Drivers & FAQs X2 mini Pro section, 120W Setup & OCuLink Advantage blogs, ONEXGPU 2 / ONEXGPU Lite / Battery Dock / Frost Bay pages, maker dock pages) -----
+S_X2MP_STORE = {
+    "label": "ONEXPLAYER official store: ONEXPLAYER X2 Mini Pro product page (Ryzen AI Max+ 388, Radeon 8060S, 8.8-inch OLED, Frost Bay 120 W, swappable battery, dedicated charging dock)",
+    "url": "https://onexplayerstore.com/products/onexplayer-x2-mini-pro-8-8-3-in-1-oled-gaming-handheld-with-amd-ryzen%E2%84%A2-ai-max-388-liquid-cooling",
+    "when": RETR25,
+}
+S_X2MP_FAQ = {
+    "label": "ONEXPLAYER official store: Drivers and FAQs — X2 mini Pro section (no built-in battery, 85 Wh removable battery, 240 W GaN DC 20 V 12 A, 100 W USB input / 55 W TDP, 80 W DC TDP, 120 W Frost Bay TDP, Frost Bay vs. battery conflict)",
+    "url": "https://onexplayerstore.com/pages/drivers-and-faqs",
+    "when": RETR25,
+}
+S_X2MP_120W = {
+    "label": "ONEXPLAYER official store blog: Smallest 120W TDP Gaming Setup: OneXPlayer X2 Mini Pro + OneXGPU (pairs X2 Mini Pro with ONEXGPU Lite over USB4, confirms no native OCuLink, 8.8-inch 144 Hz VRR OLED)",
+    "url": "https://onexplayerstore.com/blogs/weekly-blog/x2-mini-pro-onexgpu-120w-setup",
+    "when": RETR25,
+}
+S_X2MP_OCU = {
+    "label": "ONEXPLAYER official store blog: The OCuLink Advantage (names OLED X2 Mini Pro as connecting to ONEXGPU 2 over USB4 rather than native OCuLink)",
+    "url": "https://onexplayerstore.com/blogs/weekly-blog/oculink-advantage-onexgpu-vs-usb",
+    "when": RETR25,
+}
+S_OXGPU2_25 = dict(S_OXGPU2, when=RETR25)
+S_OXGPUL_25 = dict(S_OXGPUL, when=RETR25)
+S_APEX_BDOCK_25 = dict(S_APEX_BDOCK, when=RETR25)
+S_APEX_FROST_25 = dict(S_APEX_FROST, when=RETR25)
+S_HB0609_25 = dict(S_HB0609, when=RETR25)
+S_HB0612_25 = dict(S_HB0612, when=RETR25)
+S_HB0705_25 = dict(S_HB0705, when=RETR25)
+S_UG_25 = dict(S_UG, when=RETR25)
+
+OXGPU2_X2MP = {
+    "dock": "ONEXGPU 2 (external GPU with display outputs)",
+    "maker": "ONEXPLAYER",
+    "compat": "Named by OneXPlayer for the X2 Mini Pro. OneXPlayer’s OCuLink Advantage guide explicitly names the OLED X2 Mini Pro as connecting to the ONEXGPU 2 over USB4 (40 Gbps tunneled) rather than native OCuLink, noting the dock works over USB4 with a 15–25% sustained GPU bandwidth haircut compared with OCuLink hosts.",
+    "res": "On the eGPU: HDMI 2.1 and two DisplayPort 2.0, up to three screens (ONEXGPU 2 product page). No X2 Mini Pro-specific resolution or refresh figure is stated. Screens on these outputs are driven by the eGPU, not the X2 Mini Pro’s own USB4 video output.",
+    "vrr": "Not stated for this pairing.",
+    "pd": "The ONEXGPU 2 product page lists 65 W reverse charging from a 330 W GaN power supply, while OneXPlayer’s Drivers & FAQs ONEXGPU 2 section references 100 W USB4 reverse power delivery. On the X2 Mini Pro, OneXPlayer’s FAQ caps USB port power input at 100 W and maximum tested TDP on USB power at 55 W — for 80 W air-cooled TDP (or 120 W with Frost Bay), use the included 240 W DC GaN adapter.",
+    "issues": "No native OCuLink port on the X2 Mini Pro, so USB4 is the only documented link. An M.2 2280 PCIe 3.0 slot and Gigabit Ethernet are listed on the eGPU.",
+    "sources": [S_X2MP_OCU, S_OXGPU2_25, S_X2MP_FAQ],
+    "status": "confirmed",
+}
+
+OXGPUL_X2MP = {
+    "dock": "ONEXGPU Lite (external GPU with display outputs)",
+    "maker": "ONEXPLAYER",
+    "compat": "Named by OneXPlayer for the X2 Mini Pro. OneXPlayer’s 120W Setup guide names the ONEXGPU Lite (AMD Radeon RX 7600M XT, ~500 g) as the portable companion eGPU for the X2 Mini Pro over USB4, noting the handheld has no native OCuLink port.",
+    "res": "On the eGPU: HDMI 2.1 and DisplayPort 1.4 (ONEXGPU Lite product page). No X2 Mini Pro-specific resolution or refresh figure is stated. Screens on these outputs are driven by the eGPU.",
+    "vrr": "Not stated for this pairing.",
+    "pd": "65 W reverse charging supported (ONEXGPU Lite product page). On the X2 Mini Pro, USB power input is capped at 100 W and 55 W maximum tested TDP (Drivers & FAQs), so full 80 W / 120 W TDP requires the 240 W DC GaN adapter.",
+    "issues": "The eGPU lists USB4 V2 (up to 80 Gbps) and 64 Gbps OCuLink, but the X2 Mini Pro has no native OCuLink port. The official store showed the ONEXGPU Lite as sold out on 25 Dec 2026.",
+    "sources": [S_X2MP_120W, S_OXGPUL_25, S_X2MP_FAQ],
+    "status": "confirmed",
+}
+
+FROST_X2MP = {
+    "dock": "OneXPlayer Frost Bay (liquid cooling & DC power unit — Liquid-Cooled Version only)",
+    "maker": "ONEXPLAYER",
+    "compat": "Made for the X2 Mini Pro Liquid-Cooled Version by OneXPlayer: the Frost Bay store page lists “Frost Bay for OneXFly Apex/Super X/X2 Mini Pro” and the X2 Mini Pro FAQ confirms it unlocks up to 120 W TDP. Incompatible with the Standard Version, which lacks the built-in liquid-cooling module.",
+    "res": "None. This is not a video or USB hub dock: it is an external liquid-cooling and DC pass-through power unit.",
+    "vrr": "Not applicable (no video).",
+    "pd": "Supplies DC pass-through power up to 120 W TDP: connect the included 240 W GaN charger (20 V ⎓ 12 A) to Frost Bay first, then run the included dual-DC cable to the X2 Mini Pro (Drivers & FAQs and Frost Bay page).",
+    "issues": "Cannot be used at the same time as the external 85 Wh battery — attaching the external battery blocks the liquid-cooling interface, so the 240 W GaN adapter must power the device during Frost Bay sessions. Sold separately ($199 on 25 Dec 2026).",
+    "sources": [S_APEX_FROST_25, S_X2MP_FAQ, S_X2MP_STORE],
+    "status": "confirmed",
+}
+
+BDOCK_X2MP = {
+    "dock": "OneXPlayer Battery Dock (APEX / X2 Mini Pro version)",
+    "maker": "ONEXPLAYER",
+    "compat": "Made for the X2 Mini Pro by OneXPlayer: the Battery Dock store page explicitly lists the X2 Mini Pro external battery, and the X2 Mini Pro product page and FAQ describe it as a dedicated charging dock for swapping packs.",
+    "res": "None. It is not a video dock: it charges the removable 85 Wh external battery separately from the handheld.",
+    "vrr": "Not applicable (no video).",
+    "pd": "Dock input wattage and charge time are not published on the pages read — Unknown.",
+    "issues": "Built-in LED/LCD charge status display. Useful because the X2 Mini Pro has no internal battery; it does not connect the handheld to a TV or monitor.",
+    "sources": [S_APEX_BDOCK_25, S_X2MP_STORE, S_X2MP_FAQ],
+    "status": "confirmed",
+}
+
+HB0609_X2MP = {
+    "dock": "JSAUX 6-in-1 HB0609",
+    "maker": "JSAUX",
+    "compat": "Brand only. The description and Compatible Devices list end with “ONEXPLAYER”, without a model. A brand name is not treated as a model listing on this site, so the row stays Unknown.",
+    "res": "HDMI 2.1: 4K at 120 Hz or 1080p at 240 Hz (maker, any device).",
+    "vrr": "VRR, ALLM, QFT and HDR are claimed for the white version only — not an X2 Mini Pro statement.",
+    "pd": "USB-C PD input up to 100 W (maker). Even at 100 W USB input, OneXPlayer’s X2 Mini Pro FAQ caps maximum tested TDP on USB power at 55 W (versus 80 W on the 240 W DC adapter).",
+    "issues": "JSAUX FAQ: the base takes handhelds under 27 mm thick including a case. OneXPlayer has not published X2 Mini Pro chassis thickness in text on the pages read, and the snap-on 85 Wh external battery adds rear depth. Fit is Unknown and was not tested here.",
+    "sources": [S_HB0609_25, S_X2MP_FAQ],
+    "status": "unknown",
+}
+
+HB0612_X2MP = {
+    "dock": "JSAUX 6-in-1 HB0612",
+    "maker": "JSAUX",
+    "compat": "Brand only, and only in the description (“… MSI Claw, OneXPlayer, and more”). No OneXPlayer model appears in the SPECS compatibility list.",
+    "res": "HDMI 2.1: 4K at 120 Hz (maker, any device).",
+    "vrr": "Not claimed in this model’s description.",
+    "pd": "Up to 100 W pass-through (maker). X2 Mini Pro caps USB-powered TDP at 55 W (OneXPlayer FAQ).",
+    "issues": "Same 27 mm cradle limit in the JSAUX FAQ; X2 Mini Pro thickness with or without the clip-on battery is not published in text on the pages read, so fit is Unknown.",
+    "sources": [S_HB0612_25, S_X2MP_FAQ],
+    "status": "unknown",
+}
+
+HB0705_X2MP = {
+    "dock": "JSAUX 7-in-1 RGB HB0705",
+    "maker": "JSAUX",
+    "compat": "Not named. Compatible Devices: ROG Xbox Ally X20, ROG Ally X, ROG Ally, Steam Deck OLED and LCD, Legion Go, Go S and Go 2.",
+    "res": "HDMI 2.1: 4K at 120 Hz or 1080p at 240 Hz (maker, any device).",
+    "vrr": "VRR, ALLM, HDR and QFT claimed for the dock — not an X2 Mini Pro statement.",
+    "pd": "USB-C PD charging (maker); no OneXPlayer statement.",
+    "issues": "No OneXPlayer statement from JSAUX on this page.",
+    "sources": [S_HB0705_25],
+    "status": "unknown",
+}
+
+UG_X2MP = {
+    "dock": "UGREEN Steam Deck Dock 6-in-1 (SKU 75126)",
+    "maker": "UGREEN",
+    "compat": "Not named. The Compatible Devices note covers Steam Deck, ROG Ally / Ally X, ROG Xbox Ally / Ally X, Legion Go / Go S and MSI Claw.",
+    "res": "HDMI 2.1 up to 4K at 120 Hz (maker, any device).",
+    "vrr": "VRR, FreeSync and G-Sync claimed for the dock’s HDMI output — not an X2 Mini Pro statement.",
+    "pd": "100 W PD in the product title. UGREEN’s charger advice per handheld family does not include OneXPlayer.",
+    "issues": "No OneXPlayer statement from UGREEN.",
+    "sources": [S_UG_25],
+    "status": "unknown",
+}
+
+BEST_X2MP = [
+    {
+        "name": "ONEXGPU 2 (external GPU, over USB4)",
+        "status": "confirmed",
+        "ports": ("hdmi", "dp", "usbc", "pd"),
+        "summary": "Named by OneXPlayer for the OLED X2 Mini Pro over USB4 (no native OCuLink on this model). HDMI 2.1, two DisplayPort 2.0, Gigabit Ethernet, M.2 slot, and 65 W / 100 W USB4 reverse charging (conflicting OneXPlayer pages). USB power caps the X2 Mini Pro at 55 W TDP, so keep the 240 W DC adapter on hand for full 80 W air-cooled performance.",
+    },
+    {
+        "name": "ONEXGPU Lite (external GPU, over USB4)",
+        "status": "confirmed",
+        "ports": ("hdmi", "dp", "usbc", "pd"),
+        "summary": "Named by OneXPlayer as the portable ~500 g eGPU companion for the X2 Mini Pro over USB4 (RX 7600M XT, HDMI 2.1, DisplayPort 1.4, 65 W reverse charging). Sold out on the official store on 25 Dec 2026.",
+    },
+    {
+        "name": "OneXPlayer Frost Bay (liquid cooling & DC power — Liquid-Cooled Version only)",
+        "status": "confirmed",
+        "ports": ("pd",),
+        "summary": "Not a video dock, but the only official way to unlock the X2 Mini Pro’s 120 W TDP ceiling: takes the 240 W GaN adapter and feeds liquid cooling plus DC power via dual-DC cable. Liquid-Cooled Version only; cannot be used at the same time as the external 85 Wh battery.",
+    },
+]
+
 home_sources = unique_sources(
     S_ASUS_X, S_ASUS_A, S_PRESS, S_DG310, S_DG310F, S_DG310S, S_HB0612, S_HB0603,
     S_HB0705, S_HB0609, S_UG, S_DECK_O, S_DECK_L, S_DOCK, S_FAQ, S_PSREF, S_ANKER, S_BASE, S_X1, S_X2, S_X0, S_REDDIT,
@@ -2119,11 +2270,12 @@ home_sources = unique_sources(
     S_APEX_STORE, S_APEX_JP, S_APEX_BDOCK, S_APEX_FROST,
     S_CLAW8EX_SPEC_US, S_CLAW8EX_SPEC_DE, S_CLAW8EX_OV, S_CLAW8EX_BLOG,
     S_G1_STORE, S_G1_FAQ, S_G1_JP, S_G1_OCU,
+    S_X2MP_STORE, S_X2MP_FAQ, S_X2MP_120W, S_X2MP_OCU,
 )
 
 home = layout(
     "Handheld Dock Matrix — which dock works with your handheld",
-    "Which dock actually works with your handheld — 4K120, VRR, power delivery — sourced, dated. Sourced dock matrix for ROG Xbox Ally X, ROG Xbox Ally, Legion Go 2, Steam Deck, MSI Claw 8 AI+, MSI Claw 7 AI+, MSI Claw A8, MSI Claw A1M, Legion Go S, ROG Ally X (2024), the original ROG Ally (2023), the original Legion Go, the ZOTAC GAMING ZONE, the OneXFly F1 Pro, the OneXPlayer X1 Pro, the OneXFly APEX, the MSI Claw 8 EX AI+ (CG3EM) and the ONEXPLAYER G1.",
+    "Which dock actually works with your handheld — 4K120, VRR, power delivery — sourced, dated. Sourced dock matrix for ROG Xbox Ally X, ROG Xbox Ally, Legion Go 2, Steam Deck, MSI Claw 8 AI+, MSI Claw 7 AI+, MSI Claw A8, MSI Claw A1M, Legion Go S, ROG Ally X (2024), the original ROG Ally (2023), the original Legion Go, the ZOTAC GAMING ZONE, the OneXFly F1 Pro, the OneXPlayer X1 Pro, the OneXFly APEX, the MSI Claw 8 EX AI+ (CG3EM), the ONEXPLAYER G1 and the ONEXPLAYER X2 Mini Pro.",
     0,
     "home",
     f"""
@@ -2226,6 +2378,11 @@ home = layout(
           <h3>ONEXPLAYER G1</h3>
           <p>8.8-inch clamshell handheld / mini-laptop, Ryzen AI 9 HX 370 or Core Ultra 7 255H. Two full-function USB4 ports, native OCuLink, USB-A 3.2, bypass charging. OneXPlayer pairs it with ONEXGPU 2 over OCuLink; third-party docks name only the brand or omit it. Added 22 Dec 2026.</p>
         </a>
+        <a class="card device" href="devices/onexplayer-x2-mini-pro.html">
+          <div class="silhouette">{icons.handheld_ally()}</div>
+          <h3>ONEXPLAYER X2 Mini Pro</h3>
+          <p>8.8-inch 144 Hz VRR OLED 3-in-1, Ryzen AI Max+ 388, no built-in battery (removable 85 Wh pack). USB4 (no OCuLink), 240 W DC GaN (80 W TDP, 120 W with Frost Bay), 100 W USB input capped at 55 W TDP. OneXPlayer pairs it with ONEXGPU 2, ONEXGPU Lite, Frost Bay and Battery Dock. Added 25 Dec 2026.</p>
+        </a>
       </div>
     </div>
     <div class="wrap section">
@@ -2237,7 +2394,7 @@ home = layout(
         </div>
         <div class="card">
           <h3>What stays out</h3>
-          <p>No unpublished measurements, no “in our lab,” no live affiliate IDs, no tracking, no webfonts, no manufacturer product photos (no press-kit licence was obtained). Docks without a source for the device are omitted or marked Unknown. Ayn Thor and OneXPlayer models other than the OneXFly F1 Pro, X1 Pro, OneXFly APEX and G1 are not in this build. MSI Claw 8 AI+ was added on 20 Nov 2026, MSI Claw 7 AI+ on 25 Nov 2026, MSI Claw A8 on 26 Nov 2026, MSI Claw A1M on 27 Nov 2026 and Legion Go S on 30 Nov 2026 (8APU1 section 1 Dec 2026), ROG Ally X (2024) on 2 Dec 2026, the original ROG Ally (2023) on 3 Dec 2026, the original Legion Go (8APU1) on 4 Dec 2026, the ZOTAC GAMING ZONE on 7 Dec 2026, the ONEXPLAYER OneXFly F1 Pro on 8 Dec 2026, the ONEXPLAYER X1 Pro on 11 Dec 2026, the ONEXPLAYER OneXFly APEX on 15 Dec 2026, the MSI Claw 8 EX AI+ (CG3EM) on 18 Dec 2026 and the ONEXPLAYER G1 on 22 Dec 2026, Europe/Athens.</p>
+          <p>No unpublished measurements, no “in our lab,” no live affiliate IDs, no tracking, no webfonts, no manufacturer product photos (no press-kit licence was obtained). Docks without a source for the device are omitted or marked Unknown. Ayn Thor and OneXPlayer models other than the OneXFly F1 Pro, X1 Pro, OneXFly APEX, G1 and X2 Mini Pro are not in this build. MSI Claw 8 AI+ was added on 20 Nov 2026, MSI Claw 7 AI+ on 25 Nov 2026, MSI Claw A8 on 26 Nov 2026, MSI Claw A1M on 27 Nov 2026 and Legion Go S on 30 Nov 2026 (8APU1 section 1 Dec 2026), ROG Ally X (2024) on 2 Dec 2026, the original ROG Ally (2023) on 3 Dec 2026, the original Legion Go (8APU1) on 4 Dec 2026, the ZOTAC GAMING ZONE on 7 Dec 2026, the ONEXPLAYER OneXFly F1 Pro on 8 Dec 2026, the ONEXPLAYER X1 Pro on 11 Dec 2026, the ONEXPLAYER OneXFly APEX on 15 Dec 2026, the MSI Claw 8 EX AI+ (CG3EM) on 18 Dec 2026, the ONEXPLAYER G1 on 22 Dec 2026 and the ONEXPLAYER X2 Mini Pro on 25 Dec 2026, Europe/Athens.</p>
         </div>
       </div>
       <p style="margin-top:1rem"><a href="how-we-source.html">Full sourcing rules and badge definitions</a>.</p>
@@ -3444,6 +3601,64 @@ write(
         1,
         "g1",
         g1_body,
+        script_tag(),
+    ),
+)
+
+
+# ----- ONEXPLAYER X2 Mini Pro -----
+x2mp_rows = [OXGPU2_X2MP, OXGPUL_X2MP, FROST_X2MP, BDOCK_X2MP, HB0609_X2MP, HB0612_X2MP, HB0705_X2MP, UG_X2MP]
+x2mp_sources = unique_sources(
+    [S_X2MP_STORE, S_X2MP_FAQ, S_X2MP_120W, S_X2MP_OCU, S_OXGPU2_25, S_OXGPUL_25, S_APEX_FROST_25, S_APEX_BDOCK_25],
+    *[r["sources"] for r in x2mp_rows],
+)
+x2mp_body = f"""
+<div class="wrap hero">
+  <p class="kicker">Device page · added 25 Dec 2026</p>
+  <h1>ONEXPLAYER X2 Mini Pro</h1>
+  <p class="lede">8.8-inch 144 Hz VRR OLED 3-in-1 handheld (AMD Ryzen AI Max+ 388, Radeon 8060S, Standard and Liquid-Cooled editions) with no built-in battery, a removable 85 Wh external pack, USB4 (no native OCuLink), and a 240 W DC GaN adapter. OneXPlayer pairs it with ONEXGPU 2 and ONEXGPU Lite over USB4, Frost Bay (Liquid-Cooled Version only), and the Battery Dock; no plain third-party USB-C dock checked here names the X2 Mini Pro by model.</p>
+  {trust_bar(len(x2mp_sources), "25 Dec 2026")}
+</div>
+<div class="wrap section">
+  {best_box("ONEXPLAYER X2 Mini Pro", BEST_X2MP)}
+</div>
+<div class="wrap section">
+  <h2>Official ports and power specs (what matters for docks)</h2>
+  <div class="table-wrap">
+    <table class="spec-table">
+      <tbody>
+        <tr><th>Display &amp; form factor</th><td>8.8-inch Native Landscape OLED, 144 Hz, VRR, HDR; 3-in-1 with detachable controllers and magnetic keyboard support (OneXPlayer store &amp; Drivers &amp; FAQs). Available in Standard Version and Liquid-Cooled Version (+70 g, built-in liquid-cooling module).</td></tr>
+        <tr><th>Video &amp; data host ports</th><td>Full-featured USB4 port(s) for external monitors, TVs and eGPUs (OneXPlayer blogs). <strong>No native OCuLink port</strong> — OneXPlayer’s OCuLink Advantage and 120W Setup guides explicitly confirm the X2 Mini Pro connects to eGPUs over USB4 instead. Exact port count and DisplayPort version are not published in text on the pages read — Unknown.</td></tr>
+        <tr><th>DC power input &amp; included adapter</th><td>240 W GaN charger (20 V ⎓ 12 A) via DC input — reaches up to 80 W tested TDP air-cooled, or up to 120 W TDP on the Liquid-Cooled Version via Frost Bay (Drivers &amp; FAQs).</td></tr>
+        <tr><th>USB-C PD charging input</th><td>Supports up to 100 W input power via USB ports; maximum tested TDP when powered via USB is <strong>55 W</strong>, and the device can boot normally (Drivers &amp; FAQs).</td></tr>
+        <tr><th>Battery architecture</th><td><strong>No built-in battery.</strong> Uses a removable 85 Wh external battery (snap-on rear mount or cable connection; 55 W max tested TDP on battery alone). Removing the battery without the power adapter connected shuts the device down immediately; OneXPlayer recommends attaching or removing the battery powered off and restarting after swapping packs (Drivers &amp; FAQs).</td></tr>
+        <tr><th>Charging logic</th><td>Under high-power operation, power goes only to the motherboard; under low-power operation, motherboard power and battery charging run simultaneously. External battery can also charge separately on the OneXPlayer Battery Dock (Drivers &amp; FAQs).</td></tr>
+        <tr><th>Frost Bay vs. external battery</th><td>Cannot be used at the same time — the attached external battery blocks the liquid-cooling interface. Frost Bay sessions require the Liquid-Cooled Version and the 240 W GaN charger routed through Frost Bay’s dual-DC cable (Drivers &amp; FAQs).</td></tr>
+        <tr><th>Thickness (cradle fit)</th><td>Not published in text on the official pages read — Unknown. Snap-on external battery also adds rear depth, so check clearance before buying any cradle-style dock.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout" style="margin-top:1rem">
+    <strong>No built-in battery, 55 W USB-C TDP cap, and Frost Bay vs. battery conflict</strong>
+    Unlike most handhelds on this site, the X2 Mini Pro has no internal battery and splits power between a 240 W DC barrel/DC input (80 W air-cooled / 120 W with Frost Bay) and USB-C PD (up to 100 W input, capped at 55 W tested TDP). If you connect a single-cable USB-C hub or USB4 eGPU without the 240 W DC adapter, expect the 55 W USB TDP ceiling — and if you pull power with no external battery attached, the device shuts off immediately.
+  </div>
+  <p class="faint" style="margin-top:.75rem">Sources: {sources_html([S_X2MP_STORE, S_X2MP_FAQ, S_X2MP_120W, S_X2MP_OCU])}</p>
+</div>
+<div class="wrap wide section">
+  <h2>Dock &amp; eGPU compatibility matrix</h2>
+  {matrix_table(x2mp_rows)}
+  <p class="footnote">All pages in this table were read on 25 Dec 2026, Europe/Athens. ONEXPLAYER’s official store lists no plain first-party USB-C video dock for the X2 Mini Pro; the confirmed first-party accessories here are two USB4 eGPUs (ONEXGPU 2, ONEXGPU Lite), the Frost Bay liquid-cooling/DC power unit (Liquid-Cooled Version only), and the Battery Dock (battery charging only). Third-party dock rows marked Unknown either list only the brand “ONEXPLAYER” without a model or omit OneXPlayer; absence from a list is not an incompatibility statement.</p>
+  <p class="faint">No live affiliate buy links on this site. <a href="../affiliate-disclosure.html">Affiliate disclosure</a>.</p>
+</div>
+"""
+write(
+    "devices/onexplayer-x2-mini-pro.html",
+    layout(
+        "ONEXPLAYER X2 Mini Pro dock compatibility: USB4, 55 W USB TDP cap, ONEXGPU 2, Frost Bay — sourced matrix",
+        "Sourced dock and eGPU matrix for the ONEXPLAYER X2 Mini Pro (Ryzen AI Max+ 388, 8.8-inch OLED): USB4 without OCuLink, 240 W DC vs. 100 W USB (55 W TDP cap), no built-in battery, ONEXGPU 2, ONEXGPU Lite, Frost Bay, Battery Dock, and JSAUX/UGREEN lists.",
+        1,
+        "x2mp",
+        x2mp_body,
         script_tag(),
     ),
 )
