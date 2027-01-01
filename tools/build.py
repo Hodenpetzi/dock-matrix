@@ -20,6 +20,8 @@ RETR01 = "Retrieved 1 Dec 2026, Europe/Athens"
 RETR18 = "Retrieved 18 Dec 2026, Europe/Athens"
 RETR22 = "Retrieved 22 Dec 2026, Europe/Athens"
 RETR25 = "Retrieved 25 Dec 2026, Europe/Athens"
+RETR1229 = "Retrieved 29 Dec 2026, Europe/Athens"
+RETR0101 = "Retrieved 1 Jan 2027, Europe/Athens"
 SITE = "Handheld Dock Matrix"
 CANONICAL_BASE = "https://hodenpetzi.github.io/dock-matrix"
 FILTER_JS = r"""
@@ -101,6 +103,7 @@ def nav(depth: int, current: str) -> str:
         ("devices/msi-claw-8-ex-ai-plus.html", "Claw 8 EX AI+", "claw8ex"),
         ("devices/onexplayer-g1.html", "OneXPlayer G1", "g1"),
         ("devices/onexplayer-x2-mini-pro.html", "X2 Mini Pro", "x2mp"),
+        ("devices/onexplayer-3.html", "ONEXPLAYER 3", "op3"),
         ("how-we-source.html", "How we source", "source"),
     ]
     links = []
@@ -132,6 +135,7 @@ PATHS = {
     "claw8ex": "devices/msi-claw-8-ex-ai-plus.html",
     "g1": "devices/onexplayer-g1.html",
     "x2mp": "devices/onexplayer-x2-mini-pro.html",
+    "op3": "devices/onexplayer-3.html",
     "source": "how-we-source.html",
     "aff": "affiliate-disclosure.html",
     "legal": "legal.html",
@@ -2251,6 +2255,113 @@ BEST_X2MP = [
     },
 ]
 
+
+# ----- MSI Claw 8 EX AI+ CG3M section (added 29 Dec 2026) -----
+S_CG3M_SPEC = {
+    "label": "MSI Italy: Claw 8 EX AI+ CG3M specification page (Intel Arc G3, B370, 2× Thunderbolt 4, 65 W adapter, dimensions)",
+    "url": "https://it.msi.com/Handheld/Claw-8-EX-AI-Plus-CG3MX/Specification",
+    "when": RETR1229,
+}
+S_CG3M_OV = {
+    "label": "MSI Global: Claw 8 EX AI+ CG3M overview page (external monitors, PD charging footnote, docking station accessory details)",
+    "url": "https://www.msi.com/Handheld/Claw-8-EX-AI-Plus-CG3MX/Overview",
+    "when": RETR1229,
+}
+S_NEST_1229 = dict(S_NEST, when=RETR1229)
+S_NEST_S_1229 = dict(S_NEST_S, when=RETR1229)
+S_HB0612_1229 = dict(S_HB0612, when=RETR1229)
+S_HB0603_1229 = dict(S_HB0603, when=RETR1229)
+S_UG_1229 = dict(S_UG, when=RETR1229)
+
+def cg3m_cite(*items):
+    return sources_html(list(items))
+
+CG3M_ROWS = [
+    {
+        "dock": "MSI Nest Docking Station",
+        "maker": "MSI",
+        "compat": "MSI’s Nest specification page lists “All MSI Claw gaming handhelds” as compatible devices. The CG3M overview also shows docking station details among its accessories. The Nest product page’s model list does not name CG3M; on 29 Dec 2026 it named only Claw A8 BZ2EM, Claw 8 AI+ A2VM (including Polar Tempest Edition), Claw 7 AI+ A2VM and Claw A1M.",
+        "res": "HDMI 2.0, up to 4K at 60 Hz (MSI Nest specification).",
+        "vrr": "Not stated on the Nest pages.",
+        "pd": "USB-C PD 3.0 input, 100 W maximum (20 V / 5 A). MSI notes that the MSI Claw itself charges at no more than 65 W.",
+        "issues": "MSI recommends an additional 100 W charger so that every dock function works at once. 25 cm cable.",
+        "sources": [S_NEST_S_1229, S_NEST_1229, S_CG3M_OV],
+        "status": "confirmed",
+    },
+    {
+        "dock": "JSAUX 6-in-1 HB0612",
+        "maker": "JSAUX",
+        "compat": "JSAUX’s SPECS compatibility list names MSI Claw A1M, MSI Claw 7 AI+ and MSI Claw 8 AI+. Its feature description mentions only “MSI Claw” in general. CG3M is not named (read 29 Dec 2026).",
+        "res": "HDMI 2.1: 4K at 120 Hz (JSAUX). This is the dock’s stated limit.",
+        "vrr": "Not stated for HB0612 in JSAUX’s comparison table.",
+        "pd": "1× USB-C PD port, 100 W (JSAUX).",
+        "issues": "JSAUX’s FAQ gives a minimum dock-base width of 29 mm and support for handhelds up to 27 mm thick, including cases. MSI lists the CG3M as 25–48 mm thick. JSAUX does not state whether the CG3M fits.",
+        "sources": [S_HB0612_1229, S_CG3M_SPEC],
+        "status": "unknown",
+    },
+    {
+        "dock": "JSAUX 6-in-1 HB0603S",
+        "maker": "JSAUX",
+        "compat": "One JSAUX compatibility entry says “MSI Claw”; another lists MSI Claw A1M, MSI Claw 7 AI+ and MSI Claw 8 AI+. Neither entry names CG3M (read 29 Dec 2026).",
+        "res": "HDMI 2.1: 4K at 120 Hz (JSAUX). This is the dock’s stated limit.",
+        "vrr": "Not stated for HB0603S in JSAUX’s comparison table.",
+        "pd": "1× USB-C PD port, 100 W (JSAUX).",
+        "issues": "JSAUX states that HB0603S is not for ROG Xbox Ally / Xbox Ally X; that exclusion does not mention the CG3M. Cradle fit for the CG3M is not stated.",
+        "sources": [S_HB0603_1229],
+        "status": "unknown",
+    },
+    {
+        "dock": "UGREEN Steam Deck Dock 6-in-1 (SKU 75126)",
+        "maker": "UGREEN",
+        "compat": "The product notes list “MSI Claw” without naming a model. The separate Specs table omits MSI Claw altogether. CG3M is not named (read 29 Dec 2026).",
+        "res": "Up to 4K at 120 Hz (UGREEN). This is the dock’s stated limit.",
+        "vrr": "UGREEN claims VRR, FreeSync and G-Sync for the dock, without a CG3M-specific statement.",
+        "pd": "100 W PD 3.0 input, up to 85 W to the host (UGREEN). MSI lists the CG3M’s PD charging maximum as 65 W.",
+        "issues": "UGREEN says a 100 W PD charger is required for “MSI Claw” to maintain 30 W Turbo Mode and prevent battery drain. MSI recommends a 65 W or higher PD charger for charging the CG3M.",
+        "sources": [S_UG_1229, S_CG3M_SPEC, S_CG3M_OV],
+        "status": "unknown",
+    },
+]
+
+
+# ----- ONEXPLAYER 3 (added 1 Jan 2027) -----
+def _op3_src(label, url):
+    return {"label": label, "url": url, "when": RETR0101}
+
+S_OP3_MAN = _op3_src("ONEXPLAYER official store: OneXPlayer 3 instruction manual", "https://onexplayerstore.com/pages/onexplayer-3-instruction-manual")
+S_OP3_JP = _op3_src("ONEXPLAYER Japan official site: OneXPlayer 3", "https://www.onexplayer.online/onexplayer-3")
+S_OP3_STORE = _op3_src("ONEXPLAYER official store: OneXPlayer 3 product page", "https://onexplayerstore.com/products/onexplayer-3-next-gen-3-in-1-ai-gaming-and-productivity-handheld")
+S_OP3_FAQ = _op3_src("ONEXPLAYER official store: Drivers and FAQs (OneXPlayer 3 and ONEXGPU 2 sections)", "https://onexplayerstore.com/pages/drivers-and-faqs")
+S_OP3_BLOG = _op3_src("ONEXPLAYER official store blog: Why ONEXPLAYER 3 Is a New Kind of 3-in-1 Gaming Handheld", "https://onexplayerstore.com/blogs/weekly-blog/why-onexplayer-3-new-kind-of-3-in-1-gaming-handheld")
+S_OP3_GPU2 = dict(S_OXGPU2, when=RETR0101)
+S_OP3_LITE = dict(S_OXGPUL, when=RETR0101)
+S_OP3_GPU1 = _op3_src("ONEXPLAYER official store: original ONEXGPU product page", "https://onexplayerstore.com/products/onexgpu")
+S_OP3_JS = _op3_src("JSAUX 6-in-1 Multifunctional Docking Station product page (HB0609B / HB0609S)", "https://jsaux.com/products/6-in-1-multifunctional-docking-station")
+
+_OP3_NAMES = {
+    S_OP3_MAN["url"]: "manual",
+    S_OP3_JP["url"]: "ONEXPLAYER Japan",
+    S_OP3_STORE["url"]: "ONEXPLAYER store",
+    S_OP3_FAQ["url"]: "FAQ",
+    S_OP3_BLOG["url"]: "ONEXPLAYER blog",
+    S_OP3_GPU2["url"]: "ONEXGPU 2",
+    S_OP3_LITE["url"]: "ONEXGPU Lite",
+    S_OP3_GPU1["url"]: "original ONEXGPU",
+    S_OP3_JS["url"]: "JSAUX",
+}
+
+def op3c(text, *srcs):
+    links = ", ".join(
+        '<a href="' + escape(x["url"], quote=True) + '">' + escape(_OP3_NAMES[x["url"]]) + '</a>'
+        for x in srcs
+    )
+    return text + (" (" + links + ")" if links else "")
+
+M3, J3, P3, F3, B3 = S_OP3_MAN, S_OP3_JP, S_OP3_STORE, S_OP3_FAQ, S_OP3_BLOG
+G23, GL3, G13, JS3 = S_OP3_GPU2, S_OP3_LITE, S_OP3_GPU1, S_OP3_JS
+
+OP3_CHARGE_NOTE = op3c("The manual’s battery-safety section says to charge the handheld only with the adapter and cable supplied with it, and warns about third-party accessories.", M3)
+
 home_sources = unique_sources(
     S_ASUS_X, S_ASUS_A, S_PRESS, S_DG310, S_DG310F, S_DG310S, S_HB0612, S_HB0603,
     S_HB0705, S_HB0609, S_UG, S_DECK_O, S_DECK_L, S_DOCK, S_FAQ, S_PSREF, S_ANKER, S_BASE, S_X1, S_X2, S_X0, S_REDDIT,
@@ -2271,11 +2382,13 @@ home_sources = unique_sources(
     S_CLAW8EX_SPEC_US, S_CLAW8EX_SPEC_DE, S_CLAW8EX_OV, S_CLAW8EX_BLOG,
     S_G1_STORE, S_G1_FAQ, S_G1_JP, S_G1_OCU,
     S_X2MP_STORE, S_X2MP_FAQ, S_X2MP_120W, S_X2MP_OCU,
+    S_CG3M_SPEC, S_CG3M_OV,
+    S_OP3_MAN, S_OP3_JP, S_OP3_STORE, S_OP3_FAQ, S_OP3_BLOG, S_OP3_GPU1,
 )
 
 home = layout(
     "Handheld Dock Matrix — which dock works with your handheld",
-    "Which dock actually works with your handheld — 4K120, VRR, power delivery — sourced, dated. Sourced dock matrix for ROG Xbox Ally X, ROG Xbox Ally, Legion Go 2, Steam Deck, MSI Claw 8 AI+, MSI Claw 7 AI+, MSI Claw A8, MSI Claw A1M, Legion Go S, ROG Ally X (2024), the original ROG Ally (2023), the original Legion Go, the ZOTAC GAMING ZONE, the OneXFly F1 Pro, the OneXPlayer X1 Pro, the OneXFly APEX, the MSI Claw 8 EX AI+ (CG3EM), the ONEXPLAYER G1 and the ONEXPLAYER X2 Mini Pro.",
+    "Which dock actually works with your handheld — 4K120, VRR, power delivery — sourced, dated. Sourced dock matrix for ROG Xbox Ally X, ROG Xbox Ally, Legion Go 2, Steam Deck, MSI Claw 8 AI+, MSI Claw 7 AI+, MSI Claw A8, MSI Claw A1M, Legion Go S, ROG Ally X (2024), the original ROG Ally (2023), the original Legion Go, the ZOTAC GAMING ZONE, the OneXFly F1 Pro, the OneXPlayer X1 Pro, the OneXFly APEX, the MSI Claw 8 EX AI+ (CG3EM and CG3M), the ONEXPLAYER G1, the ONEXPLAYER X2 Mini Pro and the ONEXPLAYER 3.",
     0,
     "home",
     f"""
@@ -2370,8 +2483,8 @@ home = layout(
         </a>
         <a class="card device" href="devices/msi-claw-8-ex-ai-plus.html">
           <div class="silhouette">{icons.handheld_claw()}</div>
-          <h3>MSI Claw 8 EX AI+ (CG3EM)</h3>
-          <p>Intel Arc G3 Extreme (B390 GPU). Two Thunderbolt 4 ports with DisplayPort and PD 3.0, 45–65 W running PD charging, 80 Wh battery. MSI features its Nest dock on the overview page; third-party lists checked do not name CG3EM yet. Added 18 Dec 2026.</p>
+          <h3>MSI Claw 8 EX AI+ (CG3EM and CG3M)</h3>
+          <p>Intel Arc G3 Extreme (B390 GPU). Two Thunderbolt 4 ports with DisplayPort and PD 3.0, 45–65 W running PD charging, 80 Wh battery. MSI features its Nest dock on the overview page; third-party lists checked do not name CG3EM yet. Added 18 Dec 2026. Also covers the Intel Arc G3 (B370) CG3M version, with the ports MSI lists for it and dock compatibility checked on 29 Dec 2026.</p>
         </a>
         <a class="card device" href="devices/onexplayer-g1.html">
           <div class="silhouette">{icons.handheld_ally()}</div>
@@ -2382,6 +2495,11 @@ home = layout(
           <div class="silhouette">{icons.handheld_ally()}</div>
           <h3>ONEXPLAYER X2 Mini Pro</h3>
           <p>8.8-inch 144 Hz VRR OLED 3-in-1, Ryzen AI Max+ 388, no built-in battery (removable 85 Wh pack). USB4 (no OCuLink), 240 W DC GaN (80 W TDP, 120 W with Frost Bay), 100 W USB input capped at 55 W TDP. OneXPlayer pairs it with ONEXGPU 2, ONEXGPU Lite, Frost Bay and Battery Dock. Added 25 Dec 2026.</p>
+        </a>
+        <a class="card device" href="devices/onexplayer-3.html">
+          <div class="silhouette">{icons.handheld_ally()}</div>
+          <h3>ONEXPLAYER 3</h3>
+          <p>8.8-inch OLED 3-in-1, Intel Arc G3 Extreme, built-in 85 Wh battery. Two USB4 ports, one external screen up to 4K at 60 Hz; ONEXPLAYER’s manual uses ONEXGPU 2 as its eGPU example. Added 1 Jan 2027.</p>
         </a>
       </div>
     </div>
@@ -2394,7 +2512,7 @@ home = layout(
         </div>
         <div class="card">
           <h3>What stays out</h3>
-          <p>No unpublished measurements, no “in our lab,” no live affiliate IDs, no tracking, no webfonts, no manufacturer product photos (no press-kit licence was obtained). Docks without a source for the device are omitted or marked Unknown. Ayn Thor and OneXPlayer models other than the OneXFly F1 Pro, X1 Pro, OneXFly APEX, G1 and X2 Mini Pro are not in this build. MSI Claw 8 AI+ was added on 20 Nov 2026, MSI Claw 7 AI+ on 25 Nov 2026, MSI Claw A8 on 26 Nov 2026, MSI Claw A1M on 27 Nov 2026 and Legion Go S on 30 Nov 2026 (8APU1 section 1 Dec 2026), ROG Ally X (2024) on 2 Dec 2026, the original ROG Ally (2023) on 3 Dec 2026, the original Legion Go (8APU1) on 4 Dec 2026, the ZOTAC GAMING ZONE on 7 Dec 2026, the ONEXPLAYER OneXFly F1 Pro on 8 Dec 2026, the ONEXPLAYER X1 Pro on 11 Dec 2026, the ONEXPLAYER OneXFly APEX on 15 Dec 2026, the MSI Claw 8 EX AI+ (CG3EM) on 18 Dec 2026, the ONEXPLAYER G1 on 22 Dec 2026 and the ONEXPLAYER X2 Mini Pro on 25 Dec 2026, Europe/Athens.</p>
+          <p>No unpublished measurements, no “in our lab,” no live affiliate IDs, no tracking, no webfonts, no manufacturer product photos (no press-kit licence was obtained). Docks without a source for the device are omitted or marked Unknown. Ayn Thor and OneXPlayer models other than the OneXFly F1 Pro, X1 Pro, OneXFly APEX, G1, X2 Mini Pro and ONEXPLAYER 3 are not in this build. MSI Claw 8 AI+ was added on 20 Nov 2026, MSI Claw 7 AI+ on 25 Nov 2026, MSI Claw A8 on 26 Nov 2026, MSI Claw A1M on 27 Nov 2026 and Legion Go S on 30 Nov 2026 (8APU1 section 1 Dec 2026), ROG Ally X (2024) on 2 Dec 2026, the original ROG Ally (2023) on 3 Dec 2026, the original Legion Go (8APU1) on 4 Dec 2026, the ZOTAC GAMING ZONE on 7 Dec 2026, the ONEXPLAYER OneXFly F1 Pro on 8 Dec 2026, the ONEXPLAYER X1 Pro on 11 Dec 2026, the ONEXPLAYER OneXFly APEX on 15 Dec 2026, the MSI Claw 8 EX AI+ (CG3EM) on 18 Dec 2026, the ONEXPLAYER G1 on 22 Dec 2026, the ONEXPLAYER X2 Mini Pro on 25 Dec 2026 and the ONEXPLAYER 3 on 1 Jan 2027, Europe/Athens.</p>
         </div>
       </div>
       <p style="margin-top:1rem"><a href="how-we-source.html">Full sourcing rules and badge definitions</a>.</p>
@@ -3491,14 +3609,50 @@ write(
 
 
 # ----- MSI Claw 8 EX AI+ CG3EM -----
+
+# ----- MSI Claw 8 EX AI+ CG3M page section (29 Dec 2026) -----
+def _cg3m_matrix():
+    import re
+    html_ = matrix_table(CG3M_ROWS)
+    start = html_.index('<div class="table-wrap">')
+    html_ = html_[start:]
+    html_ = html_.replace('<table class="matrix" id="matrix">', '<table class="matrix" id="matrix-cg3m">')
+    html_ = html_.replace(' data-sort>', '>')
+    html_ = re.sub(r'<button class="sort-btn" type="button">(.*?)</button>', r'\1', html_)
+    return '<p class="scroll-hint">Table scrolls sideways on small screens. The dock name stays pinned.</p>\n' + html_
+
+cg3m_section = (
+    '<div class="wrap section" id="cg3m">\n'
+    '<h2>Claw 8 EX AI+ CG3M (Intel Arc G3)</h2>\n'
+    f'<div class="muted"><p>Added 29 Dec 2026, Europe/Athens. MSI also sells the Claw 8 EX AI+ as the CG3M, with the Intel Arc G3 processor and Arc B370 graphics. The CG3M is a separate configuration from the CG3EM described above.</p>{sources_html([S_CG3M_SPEC, S_CLAW8EX_SPEC_US])}</div>\n'
+    '<div class="table-wrap"><table class="spec-table" style="min-width:0">'
+    '<thead><tr><th>Item</th><th>MSI documentation for the Claw 8 EX AI+ CG3M</th></tr></thead><tbody>'
+    f'<tr><td>Type-C ports</td><td>Two Thunderbolt 4 ports with DisplayPort and Power Delivery 3.0. MSI says these ports connect the CG3M to external monitors and accessories. Neither MSI page checked here gives a DisplayPort version or a maximum external resolution or refresh rate. {sources_html([S_CG3M_SPEC, S_CG3M_OV])}</td></tr>'
+    f'<tr><td>Other ports</td><td>One microSD Express card reader and one microphone/headphone combo jack. {sources_html([S_CG3M_SPEC])}</td></tr>'
+    f'<tr><td>Charging input</td><td>While running (S0) or in Modern Standby: 45 W (20 V / 2.25 A) to 65 W (20 V / 3.25 A). In Hibernate (S4) or when off (S5): 15 W (5 V / 3 A) to 65 W. MSI warns that system performance may be reduced to adapt to the charging current and recommends an MSI PD charger. {sources_html([S_CG3M_OV])}</td></tr>'
+    f'<tr><td>Adapter</td><td>65 W adapter; MSI recommends a PD charger of 65 W or more. {sources_html([S_CG3M_SPEC])}</td></tr>'
+    f'<tr><td>Size and weight</td><td>296–321 × 130 × 25–48 mm; 785 g with battery. These are the same metric dimensions and weight that MSI Germany lists for the CG3EM. {sources_html([S_CG3M_SPEC, S_CLAW8EX_SPEC_DE])}</td></tr>'
+    f'<tr><td>Processor / screen (context)</td><td>Intel Arc G3 (14 cores, up to 4.6 GHz), Arc B370 graphics, 32 GB LPDDR5x, 512 GB PCIe Gen4 NVMe SSD. The 8-inch 1920×1200 built-in touchscreen runs at 48–120 Hz with VRR; the battery is 80 Wh. The VRR statement concerns the built-in screen, and the CG3M pages do not state external VRR support. {sources_html([S_CG3M_SPEC, S_CG3M_OV])}</td></tr>'
+    '</tbody></table></div>\n'
+    f'<div class="callout"><strong>Best-supported dock for the CG3M: MSI Nest Docking Station</strong>'
+    f'The MSI Nest is the only dock checked for the CG3M whose maker publishes a compatibility statement covering it: the Nest specification names all MSI Claw gaming handhelds. The Nest product page’s shorter model list does not name the CG3M. {sources_html([S_NEST_S_1229, S_NEST_1229])}</div>\n'
+    '</div>\n'
+    '<div class="wrap wide section" id="cg3m-docks">\n'
+    '<h2>Dock matrix for the CG3M</h2>\n'
+    + _cg3m_matrix() +
+    '<p class="footnote">CG3M and dock pages in this section were read on 29 Dec 2026, Europe/Athens. A missing model from a compatibility list is not a statement that the dock is incompatible.</p>\n'
+    '</div>\n'
+)
+
 claw8ex_rows = [NEST_CLAW8EX, HB0612_CLAW8EX, HB0603_CLAW8EX, UG_CLAW8EX]
-claw8ex_sources = unique_sources(S_CLAW8EX_SPEC_US, S_CLAW8EX_SPEC_DE, S_CLAW8EX_OV, S_CLAW8EX_BLOG, *claw8ex_rows)
+claw8ex_sources = unique_sources(S_CLAW8EX_SPEC_US, S_CLAW8EX_SPEC_DE, S_CLAW8EX_OV, S_CLAW8EX_BLOG, *claw8ex_rows, S_CG3M_SPEC, S_CG3M_OV, *CG3M_ROWS)
 claw8ex_body = f"""
 <div class="wrap hero">
-  <p class="kicker">MSI Claw 8 EX AI+ CG3EM · Intel Arc G3 Extreme</p>
+  <p class="kicker">MSI Claw 8 EX AI+ CG3EM and CG3M · Intel Arc G3 Extreme and Intel Arc G3</p>
   <h1>MSI Claw 8 EX AI+ dock matrix</h1>
   <p class="lede">The 2026 Intel Arc G3 Extreme Claw (CG3EM), separate from the earlier A2VM Claw 8 AI+. MSI lists two Thunderbolt 4 ports with DisplayPort and PD 3.0, 45–65 W running PD charging, and features its Nest Docking Station on the overview page; third-party dock lists checked here do not name CG3EM yet.</p>
-  {trust_bar(len(claw8ex_sources), "18 Dec 2026")}
+  {trust_bar(len(claw8ex_sources), "29 Dec 2026")}
+  <p class="muted">The <a href="#cg3m">CG3M section</a> was added and checked on 29 Dec 2026, Europe/Athens. The original CG3EM entries retain their 18 Dec 2026 source readings.</p>
 </div>
 <div class="wrap wide">
   {best_box("MSI Claw 8 EX AI+ (CG3EM)", BEST_CLAW8EX)}
@@ -3527,8 +3681,9 @@ claw8ex_body = f"""
     <strong>100 W docks, 65 W handheld</strong>
     MSI’s overview states the Claw’s maximum charging speed is 65 W (45–65 W while running), while still recommending a 100 W charger with the MSI Nest Docking Station so all dock ports work simultaneously. That is MSI’s recommendation, not a measurement by this site.
   </div>
-  <p class="muted">This page covers the Claw 8 EX AI+ CG3EM. Earlier Claw models have their own pages: <a href="msi-claw-8-ai-plus.html">Claw 8 AI+ (A2VM)</a>, <a href="msi-claw-7-ai-plus.html">Claw 7 AI+ (A2VM)</a>, <a href="msi-claw-a8.html">Claw A8 (BZ2EM)</a>, and <a href="msi-claw-a1m.html">Claw A1M</a>.</p>
+  <p class="muted">This page covers the Claw 8 EX AI+ CG3EM, with a <a href="#cg3m">separate CG3M section</a> below. Earlier Claw models have their own pages: <a href="msi-claw-8-ai-plus.html">Claw 8 AI+ (A2VM)</a>, <a href="msi-claw-7-ai-plus.html">Claw 7 AI+ (A2VM)</a>, <a href="msi-claw-a8.html">Claw A8 (BZ2EM)</a>, and <a href="msi-claw-a1m.html">Claw A1M</a>.</p>
 </div>
+{cg3m_section}
 <div class="wrap wide section">
   <h2>Dock matrix</h2>
   {legend()}
@@ -3663,6 +3818,156 @@ write(
     ),
 )
 
+BEST_OP3 = [
+    {
+        "name": "ONEXGPU 2 (external GPU, over USB4)",
+        "status": "confirmed",
+        "ports": ["hdmi", "dp", "usbc", "pd"],
+        "summary": " ".join([
+            op3c("The ONEXPLAYER 3 manual uses a USB4 connection to the ONEXGPU 2 as its example for installing external-GPU drivers.", M3),
+            op3c("This eGPU has HDMI 2.1 and two DisplayPort 2.0 outputs.", G23),
+            op3c("ONEXPLAYER’s product page and FAQ give different figures for its reverse charging (65 W and 100 W).", G23, F3),
+        ]),
+    },
+    {
+        "name": "Docking station for an external display (generic)",
+        "status": "confirmed",
+        "ports": ["hdmi", "dp", "usbc"],
+        "summary": " ".join([
+            op3c("ONEXPLAYER documents connecting a display to either of the two USB4 ports through a docking station. For a single external screen this way, the limit given is 4K at 60 Hz.", M3),
+            "This confirms the type of connection, not any particular dock model.",
+        ]),
+    },
+]
+
+op3_specs = [
+    ("USB4 ports", op3c("Two USB4 interfaces; both can send video to an external display.", M3) + " " + op3c("ONEXPLAYER Japan lists them as USB4 Type-C ports for charging, data, 4K displays and external GPUs.", J3) + " " + op3c("An ONEXPLAYER blog answer instead describes the device as having a single USB4/Thunderbolt 4 port.", B3)),
+    ("External display", op3c("Up to 4K at 60 Hz with one external screen over USB4. Supported routes: a USB-C to HDMI, DisplayPort or USB-C connection, or a docking station.", M3) + " Multi-screen limit over the handheld’s own ports: Unknown."),
+    ("DisplayPort version", "Unknown: not stated on the official pages read for this entry."),
+    ("External GPU", op3c("USB4 supports external GPU devices that also have USB4. The manual describes the connection as hot-pluggable and says to use a USB4 cable and switch on the GPU dock.", M3) + " " + op3c("ONEXPLAYER Japan also shows ONEXGPU as an expansion option.", J3)),
+    ("Other ports", op3c("One USB 3.2 Type-A port, a 3.5 mm audio jack, a microSD card slot, a Mini SSD slot and a keyboard connector are listed.", J3)),
+    ("OCuLink", "Unknown: the port lists cited above do not mention OCuLink, and no explicit statement ruling it out was found."),
+    ("Charging", op3c("Charging is possible through the USB4 Type-C connection.", J3) + " " + op3c("The box contains an adapter and a data cable.", M3) + " Adapter wattage, PD version and maximum USB-C input wattage: Unknown. " + OP3_CHARGE_NOTE),
+    ("Battery", op3c("Built-in 85 Wh battery.", F3, P3)),
+    ("Processor power (context)", op3c("Intel Arc G3 Extreme; the store lists an adjustable TDP from 8 W to 35 W.", P3) + " " + op3c("ONEXPLAYER Japan adds a footnote that an optional setting goes up to 40 W.", J3) + " These are processor settings, not charging wattages."),
+    ("Built-in screen (context)", op3c("8.8-inch OLED, 1920 × 1200, native landscape, 30–144 Hz variable refresh rate and HDR.", F3) + " This describes the built-in panel. External-display VRR: Unknown."),
+    ("Size (cradle fit)", op3c("313 × 138 × 22 mm, with the depth measured at the thinnest point.", F3) + " Fit in any particular dock cradle: Unknown."),
+]
+
+op3_rows = [
+    {
+        "dock": "ONEXGPU 2 (external GPU with display outputs)",
+        "maker": "ONEXPLAYER",
+        "compat": op3c("The handheld’s manual uses the ONEXGPU 2 as the example of a USB4 external GPU and explains how to install its AMD driver.", M3) + " " + op3c("The general ONEXGPU 2 FAQ lists Thunderbolt 3, Thunderbolt 4 or OCuLink hosts as compatible.", F3),
+        "res": op3c("eGPU outputs: HDMI 2.1 and two DisplayPort 2.0; the eGPU page says up to three screens.", G23) + " Resolution and refresh rate with the ONEXPLAYER 3: Unknown.",
+        "vrr": "Unknown",
+        "pd": op3c("65 W reverse charging, from a 330 W GaN supply.", G23) + " " + op3c("The FAQ instead says up to 100 W reverse PD charging. Both official figures are shown because they disagree.", F3),
+        "issues": op3c("A driver is required after connecting the eGPU.", M3, F3) + " " + OP3_CHARGE_NOTE,
+        "sources": [M3, G23, F3],
+        "status": "confirmed",
+    },
+    {
+        "dock": "Docking station for an external display (generic)",
+        "maker": "No specific dock model",
+        "compat": op3c("The manual says an external display can be connected through a docking station on the USB4 video interfaces.", M3) + " No individual dock model is named.",
+        "res": op3c("Single external screen over USB4: up to 4K at 60 Hz.", M3),
+        "vrr": "Unknown",
+        "pd": "Unknown",
+        "issues": OP3_CHARGE_NOTE,
+        "sources": [M3],
+        "status": "confirmed",
+    },
+    {
+        "dock": "Direct connection to a display (no dock)",
+        "maker": "Connection method",
+        "compat": op3c("Both USB4 ports support video. A display can be attached directly with USB-C to HDMI, DisplayPort or USB-C.", M3),
+        "res": op3c("Single external screen: up to 4K at 60 Hz.", M3),
+        "vrr": "Unknown",
+        "pd": "Unknown",
+        "issues": "Unknown",
+        "sources": [M3],
+        "status": "confirmed",
+    },
+    {
+        "dock": "ONEXGPU Lite (external GPU with display outputs)",
+        "maker": "ONEXPLAYER",
+        "compat": op3c("Lists USB4 V2 (up to 80 Gbps theoretical) and OCuLink for connecting to a host. ONEXPLAYER 3 is not named on this product page.", GL3),
+        "res": op3c("eGPU outputs: HDMI 2.1 and DisplayPort 1.4.", GL3) + " Resolution and refresh rate with the ONEXPLAYER 3: Unknown.",
+        "vrr": "Unknown",
+        "pd": op3c("65 W reverse charging.", GL3),
+        "issues": op3c("ONEXPLAYER warns that a small number of devices may not be compatible.", GL3),
+        "sources": [GL3],
+        "status": "unknown",
+    },
+    {
+        "dock": "ONEXGPU (original external GPU)",
+        "maker": "ONEXPLAYER",
+        "compat": op3c("Lists USB-C 4.0 and OCuLink host connections. ONEXPLAYER 3 is not named on this product page.", G13),
+        "res": op3c("eGPU outputs: HDMI and DisplayPort; it also has Gigabit Ethernet and USB-A 3.2.", G13) + " Resolution and refresh rate with the ONEXPLAYER 3: Unknown.",
+        "vrr": "Unknown",
+        "pd": op3c("100 W reverse charging, from a 330 W GaN charger.", G13),
+        "issues": "Unknown",
+        "sources": [G13],
+        "status": "unknown",
+    },
+    {
+        "dock": "JSAUX 6-in-1 Multifunctional Docking Station (HB0609B / HB0609S)",
+        "maker": "JSAUX",
+        "compat": op3c("JSAUX lists “ONEXPLAYER” only as a brand; the ONEXPLAYER 3 is not named.", JS3),
+        "res": op3c("Dock limits: HB0609B up to 4K at 120 Hz; HB0609S up to 8K at 60 Hz or 4K at 144 Hz.", JS3) + " " + op3c("The handheld’s manual gives up to 4K at 60 Hz for one external screen over USB4.", M3),
+        "vrr": op3c("JSAUX lists VRR for the HB0609S only.", JS3) + " ONEXPLAYER 3 with this dock: Unknown.",
+        "pd": op3c("Up to 100 W power delivery, as stated for the dock.", JS3),
+        "issues": "Unknown",
+        "sources": [JS3, M3],
+        "status": "unknown",
+    },
+]
+
+op3_sources = unique_sources([M3, J3, P3, F3, B3], *[r["sources"] for r in op3_rows])
+
+op3_body = (
+    '<div class="wrap hero">'
+    '<p class="kicker">Device page · added 1 Jan 2027</p>'
+    '<h1>ONEXPLAYER 3 dock matrix</h1>'
+    '<p class="lede">' + op3c("The 8.8-inch Intel Arc G3 Extreme handheld has a built-in battery and two USB4 ports for external displays.", P3, M3, F3)
+    + " " + op3c("Its manual documents single-screen output up to 4K at 60 Hz and uses the ONEXGPU 2 as its external-GPU example.", M3) + '</p>'
+    + trust_bar(len(op3_sources), "1 Jan 2027") +
+    '</div>'
+    '<div class="wrap section">' + best_box("ONEXPLAYER 3", BEST_OP3) + '</div>'
+    '<div class="wrap section">'
+    '<h2>Official ports</h2>'
+    + icons.ports("usbc", "dp", "pd") +
+    '<div class="table-wrap"><table class="spec-table"><tbody>'
+    + "".join("<tr><th>" + k + "</th><td>" + v + "</td></tr>" for k, v in op3_specs) +
+    '</tbody></table></div>'
+    '<div class="callout" style="margin-top:1rem"><strong>A faster dock does not raise the documented single-screen limit</strong> '
+    + op3c("Some docks advertise higher refresh rates, but ONEXPLAYER’s manual specifies up to 4K at 60 Hz for one external screen from the handheld over USB4.", M3)
+    + ' This site has not tested any of these combinations.</div>'
+    '<p class="faint" style="margin-top:.75rem">This page covers the ONEXPLAYER 3 only. See also the <a href="onexplayer-x2-mini-pro.html">ONEXPLAYER X2 Mini Pro</a> page. ' + op3c("ONEXPLAYER says that AMD-based handheld has the same built-in display.", F3) + '</p>'
+    '</div>'
+    '<div class="wrap wide section">'
+    '<h2>Dock &amp; eGPU compatibility matrix</h2>'
+    + legend()
+    + matrix_table(op3_rows) +
+    '<p class="footnote">All pages in this table were read on 1 Jan 2027, Europe/Athens. A missing model from a compatibility list is not a statement that the dock is incompatible.</p>'
+    '<h2>Sources</h2>'
+    + sources_html(op3_sources) +
+    '<p class="faint">No live affiliate buy links on this site. <a href="../affiliate-disclosure.html">Affiliate disclosure</a>.</p>'
+    '</div>'
+)
+write(
+    "devices/onexplayer-3.html",
+    layout(
+        "ONEXPLAYER 3 dock compatibility: two USB4 ports, 4K at 60 Hz, ONEXGPU 2 — sourced matrix",
+        "Sourced dock and eGPU matrix for the ONEXPLAYER 3 (Intel Arc G3 Extreme): two USB4 ports, single external display up to 4K at 60 Hz, ONEXGPU 2, ONEXGPU Lite and other docks.",
+        1,
+        "op3",
+        op3_body,
+        script_tag(),
+    ),
+)
+
+
 source_page = layout(
     "How we source this dock matrix",
     "Methodology for the Handheld Dock Matrix: official specifications first, dated maker lists, dated user or support reports, conflict handling, and what this site does not claim.",
@@ -3718,6 +4023,8 @@ source_page = layout(
         <li>The OneXFly APEX page (15 Dec 2026, Europe/Athens) uses OneXPlayer’s official store, whose port diagram and Technical Specification table are images transcribed by hand, and OneXPlayer’s Japanese APEX page. The global onexplayer.com address for the APEX returned only the home page to automated reads that day. OneXPlayer publishes no DisplayPort Alt Mode statement, no DisplayPort version and no USB-C charging wattage for the APEX on those pages; all stay Unknown. The two weight figures on the store page (729 g in the table, 699 g in a picture) are both shown.</li>
         <li>The MSI Claw 8 EX AI+ (CG3EM) page (18 Dec 2026, Europe/Athens) uses MSI’s US and German specification pages (the global specification URL returned only a shell to automated reads that day), MSI’s global overview page, and MSI’s 1 Sep 2026 docking blog post. MSI features the Nest Docking Station directly on the Claw 8 EX AI+ overview page and states “All MSI Claw gaming handhelds” on the Nest specification page, while the Nest product page’s Compatible Models tile list had not yet added CG3EM; both facts are shown. Third-party dock listings naming “MSI Claw” or “MSI Claw 8 AI+” (the earlier A2VM model) stay Unknown for CG3EM.</li>
         <li>The ONEXPLAYER G1 page (22 Dec 2026, Europe/Athens) uses OneXPlayer’s official store G1 product page, Drivers &amp; FAQs, OCuLink guide and OneXPlayer Japan’s G1 page (onexplayer.com/product/G1 timed out to automated reads that day). OneXPlayer’s own pages disagree on the included GaN charger (65 W in Drivers &amp; FAQs and Japan site vs 100 W on the English store page); both figures are shown and maximum USB-C PD input wattage, DisplayPort version and chassis thickness stay Unknown.</li>
+        <li>A section for the <a href="devices/msi-claw-8-ex-ai-plus.html#cg3m">MSI Claw 8 EX AI+ CG3M</a> (Intel Arc G3) was added to the Claw 8 EX AI+ page on 29 Dec 2026, Europe/Athens. It uses <a href="https://it.msi.com/Handheld/Claw-8-EX-AI-Plus-CG3MX/Specification">MSI Italy’s CG3M specification page</a> and <a href="https://www.msi.com/Handheld/Claw-8-EX-AI-Plus-CG3MX/Overview">MSI’s global CG3M overview</a>, plus the MSI Nest, JSAUX HB0612, JSAUX HB0603S and UGREEN 75126 pages read that day. The CG3M has the same listed ports and dimensions as the CG3EM, so it is a section of the existing page rather than a separate page. The general MSI Nest specification and the Nest product page’s shorter model list are both shown; third-party docks that do not name CG3M stay Unknown.</li>
+        <li>The <a href="devices/onexplayer-3.html">ONEXPLAYER 3</a> page (1 Jan 2027, Europe/Athens) uses <a href="https://onexplayerstore.com/pages/onexplayer-3-instruction-manual">ONEXPLAYER’s instruction manual</a>, <a href="https://www.onexplayer.online/onexplayer-3">ONEXPLAYER Japan</a>, the <a href="https://onexplayerstore.com/products/onexplayer-3-next-gen-3-in-1-ai-gaming-and-productivity-handheld">official store product page</a>, <a href="https://onexplayerstore.com/pages/drivers-and-faqs">Drivers &amp; FAQs</a> and an <a href="https://onexplayerstore.com/blogs/weekly-blog/why-onexplayer-3-new-kind-of-3-in-1-gaming-handheld">ONEXPLAYER blog post</a>, plus the ONEXPLAYER eGPU and JSAUX pages linked from that device page. The manual lists two USB4 interfaces; the blog answer refers to a USB4/Thunderbolt 4 port in the singular. The ONEXGPU 2 product page and the FAQ disagree on reverse-charging wattage. Charging wattage, DisplayPort version and external VRR remain Unknown.</li>
         <li>JSAUX Support posts on X were archived in a prior research pass on 19 Nov 2026; they were not re-fetched as live pages in the build step.</li>
       </ul>
       <h2>Corrections</h2>
